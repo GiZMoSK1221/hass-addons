@@ -369,7 +369,6 @@ modbus:
         device_class: energy
         data_type: int32
         scan_interval: 3600
-
       - name: Wattsonic Total Grid-Injection Energy on Meter
         unique_id: wattsonic_total_grid_injection_energy_on_meter
         slave: !secret wattsonic_slave
@@ -394,7 +393,6 @@ modbus:
         precision: 2
         data_type: int32
         scan_interval: 3600
-
       - name: Wattsonic Grid Lines A/B Voltage
         unique_id: wattsonic_grid_lines_a_b_voltage
         slave: !secret wattsonic_slave
@@ -456,7 +454,7 @@ modbus:
         data_type: int16
         scan_interval: 60
       - name: Wattsonic Grid Phase C Voltage
-        unique_id: wattsonic_grid_pase_c_voltage
+        unique_id: wattsonic_grid_phase_c_voltage
         slave: !secret wattsonic_slave
         address: 11013
         input_type: holding
@@ -467,6 +465,18 @@ modbus:
         precision: 1
         data_type: int16
         scan_interval: 60
+      - name: Wattsonic Grid Frequency
+        unique_id: wattsonic_grid_frequency
+        slave: !secret wattsonic_slave
+        address: 11015
+        input_type: holding
+        unit_of_measurement: Hz
+        state_class: measurement
+        device_class: frequency
+        scale: 0.01
+        precision: 1
+        data_type: int16
+        scan_interval: 300
       - name: Wattsonic Grid Phase A Current
         unique_id: wattsonic_grid_phase_a_current
         slave: !secret wattsonic_slave
@@ -699,11 +709,48 @@ modbus:
         input_type: holding
         data_type: int32
         scan_interval: 60
-
       - name: Wattsonic Total Backup P          #load power, total active power
         unique_id: wattsonic_total_backup_p
         slave: !secret wattsonic_slave
         address: 30230
+        input_type: holding
+        state_class: measurement
+        unit_of_measurement: kW
+        device_class: power
+        scale: 0.001
+        precision: 3
+        data_type: int32
+        scan_interval: 10
+      - name: Wattsonic Phase A Active Power          #Phase A load
+        unique_id: wattsonic_phase_a_active_power
+        slave: !secret wattsonic_slave
+        address: 30236
+        input_type: holding
+        state_class: measurement
+        unit_of_measurement: kW
+        device_class: power
+        scale: 0.001
+        precision: 3
+        data_type: int32
+        scan_interval: 10
+
+      - name: Wattsonic Phase B Active Power          #Phase B load
+        unique_id: wattsonic_phase_b_active_power
+        slave: !secret wattsonic_slave
+        address: 30242
+        input_type: holding
+        state_class: measurement
+        unit_of_measurement: kW
+        device_class: power
+        scale: 0.001
+        precision: 3
+        data_type: int32
+        scan_interval: 10
+
+      - name: Wattsonic Phase C Active Power          #Phase C load
+        unique_id: wattsonic_phase_c_active_power
+        slave: !secret wattsonic_slave
+        address: 30248
         input_type: holding
         state_class: measurement
         unit_of_measurement: kW
@@ -1006,6 +1053,33 @@ modbus:
         data_type: custom
         structure: ">HHHHHHH"
         scan_interval: 60
+      - name: Wattsonic Ecomode Period3 Struct
+        unique_id: wattsonic_ecomode_period3_struct
+        slave: !secret wattsonic_slave
+        address: 53021
+        input_type: holding
+        count: 7
+        data_type: custom
+        structure: ">HHHHHHH"
+        scan_interval: 300
+      - name: Wattsonic Ecomode Period4 Struct
+        unique_id: wattsonic_ecomode_period4_struct
+        slave: !secret wattsonic_slave
+        address: 53028
+        input_type: holding
+        count: 7
+        data_type: custom
+        structure: ">HHHHHHH"
+        scan_interval: 300
+      - name: Wattsonic Ecomode Period5 Struct
+        unique_id: wattsonic_ecomode_period5_struct
+        slave: !secret wattsonic_slave
+        address: 53035
+        input_type: holding
+        count: 7
+        data_type: custom
+        structure: ">HHHHHHH"
+        scan_interval: 300
 #how to write data:
 #service: modbus.write_register
 #data:
