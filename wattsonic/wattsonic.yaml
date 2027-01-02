@@ -99,7 +99,7 @@ modbus:
         count: 2
         data_type: custom
         structure: ">BBBB"
-        scan_interval: 600
+        scan_interval: 3600
         precision: 0
       - name: Wattsonic DateTime
         unique_id: wattsonic_datetime
@@ -404,7 +404,7 @@ modbus:
         scale: 0.1
         precision: 1
         data_type: int16
-        scan_interval: 60
+        scan_interval: 300
       - name: Wattsonic Grid Lines B/C Voltage
         unique_id: wattsonic_grid_lines_b_c_voltage
         slave: !secret wattsonic_slave
@@ -416,7 +416,7 @@ modbus:
         scale: 0.1
         precision: 1
         data_type: int16
-        scan_interval: 60
+        scan_interval: 300
       - name: Wattsonic Grid Lines C/A Voltage
         unique_id: wattsonic_grid_lines_c_a_voltage
         slave: !secret wattsonic_slave
@@ -428,7 +428,7 @@ modbus:
         scale: 0.1
         precision: 1
         data_type: int16
-        scan_interval: 60
+        scan_interval: 300
       - name: Wattsonic Grid Phase A Voltage
         unique_id: wattsonic_grid_phase_a_voltage
         slave: !secret wattsonic_slave
@@ -440,7 +440,7 @@ modbus:
         scale: 0.1
         precision: 1
         data_type: int16
-        scan_interval: 60
+        scan_interval: 300
       - name: Wattsonic Grid Phase B Voltage
         unique_id: wattsonic_grid_phase_b_voltage
         slave: !secret wattsonic_slave
@@ -452,7 +452,7 @@ modbus:
         scale: 0.1
         precision: 1
         data_type: int16
-        scan_interval: 60
+        scan_interval: 300
       - name: Wattsonic Grid Phase C Voltage
         unique_id: wattsonic_grid_phase_c_voltage
         slave: !secret wattsonic_slave
@@ -464,7 +464,7 @@ modbus:
         scale: 0.1
         precision: 1
         data_type: int16
-        scan_interval: 60
+        scan_interval: 300
       - name: Wattsonic Grid Frequency
         unique_id: wattsonic_grid_frequency
         slave: !secret wattsonic_slave
@@ -488,7 +488,7 @@ modbus:
         scale: 0.1
         precision: 1
         data_type: int16
-        scan_interval: 60
+        scan_interval: 300
       - name: Wattsonic Grid Phase B Current
         unique_id: wattsonic_grid_phase_b_current
         slave: !secret wattsonic_slave
@@ -500,7 +500,7 @@ modbus:
         scale: 0.1
         precision: 1
         data_type: int16
-        scan_interval: 60
+        scan_interval: 300
       - name: Wattsonic Grid Phase C Current
         unique_id: wattsonic_grid_phase_c_current
         slave: !secret wattsonic_slave
@@ -512,7 +512,7 @@ modbus:
         scale: 0.1
         precision: 1
         data_type: int16
-        scan_interval: 60
+        scan_interval: 300
       - name: Wattsonic P AC
         unique_id: wattsonic_p_ac
         slave: !secret wattsonic_slave
@@ -620,7 +620,7 @@ modbus:
         scale: 0.1
         precision: 1
         data_type: int16
-        scan_interval: 300
+        scan_interval: 600
       - name: Wattsonic PV2 Voltage
         unique_id: wattsonic_pv2_voltage
         slave: !secret wattsonic_slave
@@ -632,7 +632,7 @@ modbus:
         scale: 0.1
         precision: 1
         data_type: int16
-        scan_interval: 300
+        scan_interval: 600
       - name: Wattsonic PV1 Current
         unique_id: wattsonic_pv1_current
         slave: !secret wattsonic_slave
@@ -644,7 +644,7 @@ modbus:
         scale: 0.1
         precision: 1
         data_type: int16
-        scan_interval: 300
+        scan_interval: 600
       - name: Wattsonic PV2 Current
         unique_id: wattsonic_pv2_current
         slave: !secret wattsonic_slave
@@ -656,7 +656,7 @@ modbus:
         scale: 0.1
         precision: 1
         data_type: int16
-        scan_interval: 300
+        scan_interval: 600
       - name: Wattsonic PV1 Input Power
         unique_id: wattsonic_pv1_input_power
         slave: !secret wattsonic_slave
@@ -687,28 +687,28 @@ modbus:
         address: 18000
         input_type: holding
         data_type: int32
-        scan_interval: 60
+        scan_interval: 120
       - name: Wattsonic Fault Flag1 #Table 3.3 Troubleshooting
         unique_id: wattsonic_fault_flag1
         slave: !secret wattsonic_slave
         address: 10112
         input_type: holding
         data_type: int32
-        scan_interval: 60
+        scan_interval: 120
       - name: Wattsonic Fault Flag2 #Table 3.3 Troubleshooting
         unique_id: wattsonic_fault_flag2
         slave: !secret wattsonic_slave
         address: 10114
         input_type: holding
         data_type: int32
-        scan_interval: 60
+        scan_interval: 120
       - name: Wattsonic Fault Flag3 #Table 3.3 Troubleshooting
         unique_id: wattsonic_fault_flag3
         slave: !secret wattsonic_slave
         address: 10116
         input_type: holding
         data_type: int32
-        scan_interval: 60
+        scan_interval: 120
       - name: Wattsonic Total Backup P          #load power, total active power
         unique_id: wattsonic_total_backup_p
         slave: !secret wattsonic_slave
@@ -848,7 +848,7 @@ modbus:
         address: 33002
         input_type: holding
         data_type: int16
-        scan_interval: 60
+        scan_interval: 120
       - name: Wattsonic BMS Pack Temperature
         unique_id: wattsonic_bms_pack_temperature
         slave: !secret wattsonic_slave
@@ -891,14 +891,14 @@ modbus:
         address: 33016
         input_type: holding
         data_type: int32
-        scan_interval: 60
+        scan_interval: 120
       - name: Wattsonic BMS Warn Code
         unique_id: wattsonic_bms_warn_code
         slave: !secret wattsonic_slave
         address: 33018
         input_type: holding
         data_type: int32
-        scan_interval: 60
+        scan_interval: 120
 
 #RW values
         # Peak Shift, Feed-In and ToU modes are specific to firmware v3 and newer
@@ -909,7 +909,7 @@ modbus:
         address: 50000
         input_type: holding
         data_type: int16
-        scan_interval: 60
+        scan_interval: 120
 
       - name: Wattsonic Grid Injection Power Limit Setting  #[0.0%-100.0%]
         unique_id: wattsonic_grid_injection_power_limit_setting #RW
@@ -919,7 +919,7 @@ modbus:
         scale: 0.1    #spec: 1000
         precision: 1
         data_type: int16
-        scan_interval: 110
+        scan_interval: 300
       - name: Wattsonic On-grid Battery End SOC  #[0.0%-100.0%]
             #v případě připojení vozidla zapište aktuální hodnotu SOC, která pak neklesne. A po odpojení vozidla po nabíjení - vraťte původní hodnotu
         unique_id: wattsonic_on_grid_battery_end_soc #RW
@@ -929,7 +929,7 @@ modbus:
         scale: 0.1    #spec: 1000
         precision: 1
         data_type: int16
-        scan_interval: 360
+        scan_interval: 600
       - name: Wattsonic Off-grid Battery End SOC  #[0.0%-100.0%]
         unique_id: wattsonic_off_grid_battery_end_soc #RW
         slave: !secret wattsonic_slave
@@ -938,7 +938,7 @@ modbus:
         scale: 0.1    #spec: 1000
         precision: 1
         data_type: int16
-        scan_interval: 360
+        scan_interval: 600
       - name: Wattsonic Battery Power Setting
         unique_id: wattsonic_battery_power_setting
         slave: !secret wattsonic_slave
@@ -948,7 +948,7 @@ modbus:
         scale: 0.01
         precision: 1
         data_type: int16
-        scan_interval: 60
+        scan_interval: 120
       - name: Wattsonic Battery Max. AC Power Limit Setting
         unique_id: wattsonic_battery_power_max_up_limit
         slave: !secret wattsonic_slave
@@ -958,7 +958,7 @@ modbus:
         precision: 1
         unit_of_measurement: kW
         data_type: int16
-        scan_interval: 60
+        scan_interval: 120
       - name: Wattsonic Battery Min. AC Power Limit Setting
         unique_id: wattsonic_battery_power_min_up_limit
         slave: !secret wattsonic_slave
@@ -968,14 +968,14 @@ modbus:
         scale: 0.01
         precision: 1
         data_type: int16
-        scan_interval: 60
+        scan_interval: 120
       - name: Wattsonic Battery Configuration # Table 3.7
         unique_id: wattsonic_battery_configuration
         slave: !secret wattsonic_slave
         address: 52500
         input_type: holding
         data_type: int16
-        scan_interval: 60
+        scan_interval: 3600
       - name: Wattsonic Charge Current Limit # Ampers [0-200], default 200
         unique_id: wattsonic_charge_current_limit #RW
         device_class: current
@@ -1004,28 +1004,28 @@ modbus:
         address: 53508
         input_type: holding
         data_type: int16
-        scan_interval: 60
+        scan_interval: 300
       - name: Wattsonic RW BMS ErrorCode #Table 3.9
         unique_id: wattsonic_rw_bms_errorcode
         slave: !secret wattsonic_slave
         address: 53509
         input_type: holding
         data_type: int32
-        scan_interval: 60
+        scan_interval: 300
       - name: Wattsonic RW BMS ProtectionCode #Table 3.9
         unique_id: wattsonic_rw_bms_protectioncode
         slave: !secret wattsonic_slave
         address: 53511
         input_type: holding
         data_type: int32
-        scan_interval: 60
+        scan_interval: 300
       - name: Wattsonic RW BMS WarnCode #Table 3.9
         unique_id: wattsonic_rw_bms_warncode
         slave: !secret wattsonic_slave
         address: 53513
         input_type: holding
         data_type: int32
-        scan_interval: 60
+        scan_interval: 300
 
       - name: Wattsonic Ecomode Period Enable Flag #bit0- bit5 stands for period1-period6, bit7-bit15 reserved; 0: disable 1: enable
       #1=one line; #3=2 lines; 7=4lines; 15=5lines; 31=6lines
@@ -1034,7 +1034,7 @@ modbus:
         address: 53006
         input_type: holding
         data_type: int16
-        scan_interval: 60
+        scan_interval: 300
       - name: Wattsonic Ecomode Period1 Struct
         unique_id: wattsonic_ecomode_period1_struct
         slave: !secret wattsonic_slave
@@ -1043,7 +1043,7 @@ modbus:
         count: 7
         data_type: custom
         structure: ">HHHHHHH"
-        scan_interval: 60
+        scan_interval: 300
       - name: Wattsonic Ecomode Period2 Struct
         unique_id: wattsonic_ecomode_period2_struct
         slave: !secret wattsonic_slave
@@ -1052,7 +1052,7 @@ modbus:
         count: 7
         data_type: custom
         structure: ">HHHHHHH"
-        scan_interval: 60
+        scan_interval: 300
       - name: Wattsonic Ecomode Period3 Struct
         unique_id: wattsonic_ecomode_period3_struct
         slave: !secret wattsonic_slave
@@ -1146,24 +1146,6 @@ template:
               5: 'Off Grid'
           }.get(states('sensor.wattsonic_inverter_running_status') | int(65535), 'Unknown ') }}
 
-      - default_entity_id: sensor.wattsonic_ecomode_period1_chargedischarge_setting_text
-        name: Wattsonic Ecomode Period1 ChargeDischarge Setting Text
-        unique_id: wattsonic_ecomode_period1_chargedischarge_setting_text
-        state: >
-          {{ {
-            0: 'None',
-            1: 'Charge',
-            2: 'Discharge'
-          }.get(states('sensor.wattsonic_ecomode_period1_chargedischarge_setting') | int(65535), 'Unknown') }}
-
-      - default_entity_id: sensor.wattsonic_ecomode_period1_battery_charge_by_text
-        name: Wattsonic Ecomode Period1 Battery Charge By Text
-        unique_id: wattsonic_ecomode_period1_battery_charge_by_text
-        state: >
-          {{ {
-            0: 'PV',
-            1: 'PV+GRID'
-          }.get(states('sensor.wattsonic_ecomode_period1_battery_charge_by') | int(65535), 'Unknown') }}
 
       - default_entity_id: sensor.wattsonic_home_consumption_now
         name: Wattsonic Home Consumption Now
@@ -1212,6 +1194,24 @@ template:
             {% else %}
               0
             {% endif %}
+      - default_entity_id: sensor.wattsonic_ecomode_period1_chargedischarge_setting_text
+        name: Wattsonic Ecomode Period1 ChargeDischarge Setting Text
+        unique_id: wattsonic_ecomode_period1_chargedischarge_setting_text
+        state: >
+          {{ {
+            0: 'None',
+            1: 'Charge',
+            2: 'Discharge'
+          }.get(states('sensor.wattsonic_ecomode_period1_chargedischarge_setting') | int(65535), 'Unknown') }}
+
+      - default_entity_id: sensor.wattsonic_ecomode_period1_battery_charge_by_text
+        name: Wattsonic Ecomode Period1 Battery Charge By Text
+        unique_id: wattsonic_ecomode_period1_battery_charge_by_text
+        state: >
+          {{ {
+            0: 'PV',
+            1: 'PV+GRID'
+          }.get(states('sensor.wattsonic_ecomode_period1_battery_charge_by') | int(65535), 'Unknown') }}
 
 #jeden riadok 1 - 2,65535,65535,860,65535,1,7; cas je 00:01-00:07
 #druhy riadok 3 - 1,0,65535,235,65535,5915,5937; cas je 23:27-23:49; 23.5%
